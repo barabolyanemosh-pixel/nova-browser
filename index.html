@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA Browser</title>
+<meta name="description" content="Лёгкий браузер для Windows 10 и 11: блокировщик рекламы, перевод страниц, темы и глубокий сон, который освобождает память.">
+<meta property="og:title" content="NOVA Browser">
+<meta property="og:description" content="Лёгкий браузер для Windows 10 и 11.">
+<meta property="og:image" content="https://barabolyanemosh-pixel.github.io/nova-browser/img/theme-graphite.png">
+<link rel="icon" href="img/nova.png">
+<style>
+:root{color-scheme:dark;--bg:#1a1c1f;--deep:#131517;--panel:#22252a;--ink:#f4f6f8;--soft:#b4bac2;--line:#363b43;--mint:#5fc9b0;--on:#0e1a17}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+a{color:var(--mint);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:8px}
+nav{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;padding-block:18px}
+nav b{display:flex;align-items:center;gap:10px;font-size:19px;margin-right:auto}
+nav a{color:var(--soft);text-decoration:none;padding:10px 0}nav a:hover{color:var(--ink)}
+.top{padding-top:0;background:radial-gradient(90% 80% at 12% 0,#25463f,transparent 70%),radial-gradient(80% 90% at 95% 70%,#382a42,transparent 70%),var(--bg)}
+h1{font:600 clamp(38px,5.4vw,64px)/1.06 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.02em;margin:clamp(20px,4vw,52px) 0 18px;max-width:17ch;text-wrap:balance}
+h2{font:600 clamp(27px,3.2vw,40px)/1.15 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 4px}
+p{margin:0 0 16px;max-width:64ch}.soft{color:var(--soft)}
+.get{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:26px 0 38px}
+.btn{display:inline-block;background:var(--mint);color:var(--on);font-weight:600;font-size:18px;text-decoration:none;padding:14px 28px;border-radius:14px;transition:transform .16s}
+.btn:hover{transform:translateY(-2px)}
+figure{margin:0}img{max-width:100%;height:auto;display:block}
+.shot{border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 70px #0008;width:100%}
+.themes{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.themes button{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px;font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.themes button[aria-pressed=true]{border-color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint)}
+.themes i{width:16px;height:16px;border-radius:50%;border:4px solid}
+.deep{background:var(--deep)}
+.mem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);align-items:center}
+.bar{display:grid;gap:6px;margin-bottom:20px}.bar span{display:flex;justify-content:space-between;gap:12px}.bar strong{font-size:22px;font-variant-numeric:tabular-nums}
+.bar div{height:22px;border-radius:7px;background:#4a515b}.bar .m{background:var(--mint)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(28px,5vw,72px);margin-top:30px}
+.list p{margin:0;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center}
+ol{padding-left:24px;margin:0 0 18px;max-width:64ch}li{margin-bottom:10px;padding-left:6px}li::marker{color:var(--mint);font-weight:600}
+code{display:block;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font:14px/1.5 Consolas,monospace}
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)}footer p{margin-bottom:8px}
+@media(max-width:820px){.mem,.two,.list{grid-template-columns:minmax(0,1fr)}nav a{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+<nav><b><img src="img/nova.png" width="34" height="34" alt="">NOVA Browser</b><a href="#memory">Память</a><a href="#can">Возможности</a><a href="#install">Установка</a></nav>
+<h1>Лёгкий браузер, который засыпает без вас</h1>
+<p>Для Windows 10 и 11. Блокирует рекламу, переводит страницы, меняет вид под вас и освобождает память, когда вы заняты другим.</p>
+<div class="get"><a class="btn" id="download" href="https://github.com/barabolyanemosh-pixel/nova-browser/releases/latest/download/nova-setup-x64.exe">Скачать для Windows</a><span class="soft">Версия <span id="ver">0.3.2</span>, 64-бит, около 9 МБ, бесплатно</span></div>
+<figure><img class="shot" id="shot" src="img/theme-graphite.png" width="1264" height="792" alt="Новая вкладка NOVA: часы, поиск и быстрые ссылки"></figure>
+<div class="themes" id="themes" role="group" aria-label="Тема на снимке"></div>
+</div></header>
+
+<section class="band deep" id="memory"><div class="in mem">
+<div><h2>Ушли в другую программу? NOVA уступит память</h2>
+<p class="soft">Через две минуты страницы выгружаются вместе с движком. Вернётесь, и вкладка откроется на том же месте. Звук, видео на виду, загрузки и несохранённый текст не прерываются.</p></div>
+<div><div class="bar"><span>10 сайтов открыты <strong>580 МБ</strong></span><div></div></div>
+<div class="bar"><span>Через 2,5 минуты в другой программе <strong>29 МБ</strong></span><div class="m" style="width:5%"></div></div>
+<p class="soft" style="font-size:15px">Собственный замер на одном компьютере, один прогон. Ваши числа зависят от сайтов. Пока вы пользуетесь страницами, память расходуется как обычно.</p></div>
+</div></section>
+
+<section class="band" id="can"><div class="in">
+<h2>Что уже есть внутри</h2>
+<div class="list">
+<div><h3>Блокировщик рекламы и слежения</h3><p>Списки EasyList, RuAdList и EasyPrivacy. Счётчик в адресной строке, исключение для сайта одним нажатием.</p></div>
+<div><h3>Перевод страниц</h3><p>18 языков через Google Переводчик, ключ не нужен.</p></div>
+<div><h3>Перенос из другого браузера</h3><p>Закладки и история из Chrome, Edge, Firefox, Opera, Opera GX, Brave, Vivaldi, Яндекс Браузера и Chromium.</p></div>
+<div><h3>Несколько аккаунтов Google</h3><p>Вход на странице самого Google, переключение кнопкой профиля.</p></div>
+<div><h3>Помощник с вашим ключом</h3><p>Gemini, Claude, OpenAI, DeepSeek, Groq и другие. Запросы уходят только по вашему действию.</p></div>
+<div><h3>Поиск по фото</h3><p>Через Google или Bing: с новой вкладки или правой кнопкой по картинке.</p></div>
+</div></div></section>
+
+<section class="band deep"><div class="in two">
+<figure><img class="shot" src="img/look.png" width="1264" height="792" loading="lazy" alt="Настройки внешнего вида: готовые облики, темы и акцентный цвет"></figure>
+<div><h2>Вид настраиваете вы</h2><p class="soft">Одиннадцать тем, пять готовых обликов, форма вкладок, шрифт, оттенок окна и кнопки на панелях.</p></div>
+</div></section>
+
+<section class="band" id="install"><div class="in two">
+<div><h2>Как установить</h2>
+<ol><li>Скачайте <a href="https://github.com/barabolyanemosh-pixel/nova-browser/releases/latest/download/nova-setup-x64.exe">nova-setup-x64.exe</a> и запустите его. Права администратора не нужны.</li>
+<li>Windows может показать предупреждение SmartScreen: у установщика пока нет платной цифровой подписи. Сверьте сумму ниже. Если она совпала и вы доверяете этому сайту, нажмите «Подробнее», затем «Выполнить в любом случае».</li>
+<li>Если на компьютере нет Microsoft Edge WebView2, установщик подскажет, где его взять.</li></ol>
+<h3>SHA-256 установщика</h3><code id="sum">61c737ddcb5c484868d077ab76f51af07b3650ab0a8fa755252343acef46a944</code>
+<p class="soft" style="margin-top:14px">Проверить в PowerShell: <span style="overflow-wrap:anywhere">Get-FileHash .\nova-setup-x64.exe</span></p></div>
+<div><h2>Чего пока нет</h2>
+<p class="soft">Паролей из других браузеров и синхронизации Chrome: они закрыты для сторонних программ.</p>
+<p class="soft">Кнопок расширений на панели. Восемь популярных расширений ставятся из настроек.</p>
+<p class="soft">Гарантии, что исчезнет вся реклама: отдельные объявления, особенно на YouTube, могут пройти.</p>
+<p class="soft">Версий для macOS, Linux и телефонов.</p></div>
+</div></section>
+
+<footer class="band" style="padding-block:34px"><div class="in">
+<p>NOVA не отправляет телеметрию. Страницы показывает Microsoft Edge WebView2, который обращается к службам Microsoft.</p>
+<p>Лицензия NOVA: MIT. Блокировщик использует библиотеку <a href="https://github.com/brave/adblock-rust">adblock-rust</a> (MPL-2.0) без изменений. <a href="https://github.com/barabolyanemosh-pixel/nova-browser/releases">Все версии</a></p>
+</div></footer>
+<script>
+{
+const T=[['graphite','Graphite','#1a1c1f','#5fc9b0'],['violet','Violet','#17131f','#b69cff'],['rose','Rose','#1f1418','#ff9db8'],['coffee','Coffee','#1d1814','#e3b07a'],['midnight','Midnight','#0c1424','#6fa8ff'],['aurora','Aurora','#0b1f22','#7be3a8'],['sky','Sky','#e8f0f8','#1f5fa8'],['sand','Sand','#f3ede2','#8a4b1f']];
+const box=document.getElementById('themes'),shot=document.getElementById('shot');
+for(const [id,name,bg,ac] of T){const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',id==='graphite');
+const i=document.createElement('i');i.style.background=ac;i.style.borderColor=bg;b.append(i,name);
+b.onclick=()=>{shot.src='img/theme-'+id+'.png';for(const x of box.children)x.setAttribute('aria-pressed',x===b)};box.append(b)}
+}
+</script>
+</body>
+</html>
