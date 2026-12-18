@@ -54,7 +54,7 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)}footer 
 <nav><b><img src="img/nova.png" width="34" height="34" alt="">NOVA Browser</b><a href="#memory">Память</a><a href="#can">Возможности</a><a href="#install">Установка</a></nav>
 <h1>Лёгкий браузер, который засыпает без вас</h1>
 <p>Для Windows 10 и 11. Блокирует рекламу, переводит страницы, меняет вид под вас и освобождает память, когда вы заняты другим.</p>
-<div class="get"><a class="btn" id="download" href="https://github.com/barabolyanemosh-pixel/nova-browser/releases/latest/download/nova-setup-x64.exe">Скачать для Windows</a><span class="soft">Версия <span id="ver">0.4.0</span>, 64-бит, около 9 МБ, бесплатно</span></div>
+<div class="get"><a class="btn" id="download" href="https://github.com/barabolyanemosh-pixel/nova-browser/releases/latest/download/nova-setup-x64.exe">Скачать для Windows</a><span class="soft">Версия <span id="ver">0.5.0</span>, 64-бит, около 14 МБ, бесплатно</span></div>
 <figure><img class="shot" id="shot" src="img/theme-graphite.png" width="1264" height="792" alt="Новая вкладка NOVA: часы, поиск и быстрые ссылки"></figure>
 <div class="themes" id="themes" role="group" aria-label="Тема на снимке"></div>
 </div></header>
@@ -80,6 +80,11 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)}footer 
 <div><h3>Поиск по фото</h3><p>Через Google или Bing: с новой вкладки или правой кнопкой по картинке.</p></div>
 <div><h3>Два сайта рядом</h3><p>Две страницы в одном окне, видео поверх остальных окон, поиск по открытым вкладкам.</p></div>
 <div><h3>Снимок страницы</h3><p>Часть или вся целиком, со стрелками и пометками. Сохраняется в PNG.</p></div>
+<div><h3>Защита от фишинга</h3><p>Список из ~390 тысяч опасных сайтов хранится на компьютере: адреса никуда не уходят. Перед таким сайтом — предупреждение с причиной.</p></div>
+<div><h3>Проверка загрузок</h3><p>Карантин, антивирус Windows, проверка подписи и обманных имён; по желанию VirusTotal со своим ключом.</p></div>
+<div><h3>Менеджер паролей</h3><p>Мастер-пароль, заполнение только на своём сайте, генератор, проверка утечек, перенос из CSV.</p></div>
+<div><h3>Панель безопасности</h3><p>Состояние защиты, настоящие счётчики, советы и самопроверка. Обновления подписаны ключом NOVA.</p></div>
+<div><h3>Несколько окон и центр ИИ</h3><p>Перенос вкладок между окнами, режим чтения, страницы офлайн, сравнение вкладок, вопросы к PDF.</p></div>
 <div><h3>Заметки и свои клавиши</h3><p>Заметки в боковой панели, любое сочетание клавиш можно заменить.</p></div>
 </div></div></section>
 
@@ -93,12 +98,13 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--soft)}footer 
 <ol><li>Скачайте <a href="https://github.com/barabolyanemosh-pixel/nova-browser/releases/latest/download/nova-setup-x64.exe">nova-setup-x64.exe</a> и запустите его. Права администратора не нужны.</li>
 <li>Windows может показать предупреждение SmartScreen: у установщика пока нет платной цифровой подписи. Сверьте сумму ниже. Если она совпала и вы доверяете этому сайту, нажмите «Подробнее», затем «Выполнить в любом случае».</li>
 <li>Если на компьютере нет Microsoft Edge WebView2, установщик подскажет, где его взять.</li></ol>
-<h3>SHA-256 установщика</h3><code id="sum">1ba22c8ce9dd7fbcce1c06cf8b40f42074289980b8b443e53cf7539fbf6fc6ad</code>
+<h3>SHA-256 установщика</h3><code id="sum">bad3b6b5815847dcb084ed26035512bc4958d621c8e26fe6874189894b8112e0</code>
 <p class="soft" style="margin-top:14px">Проверить в PowerShell: <span style="overflow-wrap:anywhere">Get-FileHash .\nova-setup-x64.exe</span></p></div>
 <div><h2>Чего пока нет</h2>
-<p class="soft">Паролей из других браузеров и синхронизации Chrome: они закрыты для сторонних программ.</p>
+<p class="soft">Синхронизации Chrome. Пароли из других браузеров переносятся только через файл CSV, который вы сохраните сами.</p>
 <p class="soft">Кнопок расширений на панели. Восемь популярных расширений ставятся из настроек.</p>
 <p class="soft">Гарантии, что исчезнет вся реклама: отдельные объявления, особенно на YouTube, могут пройти.</p>
+<p class="soft">NOVA — не антивирус: она дополняет защиту Windows, а не заменяет её.</p>
 <p class="soft">Версий для macOS, Linux и телефонов.</p></div>
 </div></section>
 
